@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔢 เกมทายตัวเลข</title>
+    <style>
+        body {
+            background-color: #ffe4b5;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            padding-top: 50px;
+        }
+        h1 { color: #ff4500; }
+        input[type="number"] {
+            padding: 10px;
+            font-size: 20px;
+            width: 80px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 20px;
+            background-color: #ff6347;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #e94e36;
+        }
+        p {
+            font-size: 24px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔢 เกมทายตัวเลข!</h1>
+    <p>ทายตัวเลขระหว่าง 1 ถึง 100</p>
+    <input type="number" id="guessInput" min="1" max="100">
+    <button onclick="checkGuess()">ทาย!</button>
+    <p id="message"></p>
+
+    <script>
+        const randomNumber = Math.floor(Math.random() * 100) + 1;
+        let attempts = 0;
+
+        function checkGuess() {
+            const guess = parseInt(document.getElementById('guessInput').value);
+            const message = document.getElementById('message');
+            attempts++;
+
+            if (guess === randomNumber) {
+                message.innerHTML = `🎉 ถูกต้อง! คุณทายถูกใน ${attempts} ครั้ง!`;
+                message.style.color = 'green';
+            } else if (guess < randomNumber) {
+                message.innerHTML = '🔼 สูงกว่านี้!';
+                message.style.color = 'orange';
+            } else if (guess > randomNumber) {
+                message.innerHTML = '🔽 ต่ำกว่านี้!';
+                message.style.color = 'blue';
+            }
+        }
+    </script>
+</body>
+</html>
